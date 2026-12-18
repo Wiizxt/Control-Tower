@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control Tower · SSP34</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">CONTROL TOWER <span>SSP34</span></div>
+    <nav id="tabs">
+      <button data-tab="painel" class="active">Painel</button>
+      <button data-tab="importar">Importar / JSON</button>
+      <button data-tab="historico">Histórico</button>
+    </nav>
+    <div class="user">
+      <span id="fonte-info">JSON</span>
+      <button id="btn-baixar-dados" class="btn-sec">Baixar dados.json</button>
+      <button id="btn-baixar-hist" class="btn-sec">Baixar historico.json</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- PAINEL -->
+    <div id="tab-painel" class="tab">
+      <div class="filters">
+        <input type="date" id="f-data">
+        <select id="f-transp"><option value="">Todas as transportadoras</option></select>
+        <select id="f-status"><option value="">Todos os status</option></select>
+        <input type="search" id="f-busca" placeholder="Buscar rota, cluster, motorista, placa, comentário...">
+        <button id="btn-copiar" class="btn-sec">Copiar tabela</button>
+      </div>
+
+      <div id="kpis" class="kpis"></div>
+
+      <h2>Por transportadora</h2>
+      <div class="table-wrap"><table id="tbl-resumo"></table></div>
+
+      <h2>Rotas <small id="contador"></small></h2>
+      <div class="table-wrap">
+        <table id="tbl-rotas">
+          <thead>
+            <tr>
+              <th>Rota original</th><th>Rota otimizada</th><th>Cluster</th>
+              <th>Transportadora</th><th>Motorista</th><th>Placa</th><th>Veículo</th>
+              <th>ORH plan.</th><th>ORH real</th><th>Δ ORH</th><th>ETA</th>
+              <th>Status</th><th>Comentários / Obs.</th><th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- IMPORTAR / JSON -->
+    <div id="tab-importar" class="tab hidden">
+      <div class="card">
+        <h2>Importar dados (Planilha, TSV/CSV ou JSON do coletor)</h2>
+        <p class="hint">
+          Cole dados de planilha/console <b>com cabeçalho</b> (coluna <b>Rota original</b> ou <b>Rota</b> obrigatória),
+          ou cole/abra o <b>JSON</b> gerado pelo coletor. As rotas de datas anteriores permanecem guardadas,
+          os comentários ficam anexados à rota e tudo é registrado no histórico.
+        </p>
+
+        <div class="filters">
+          <label>Data das rotas: <input type="date" id="imp-data"></label>
+          <label class="btn-sec" style="padding:7px 12px;cursor:pointer;border:1px solid #111">
+            Carregar .json
+            <input type="file" id="imp-arquivo" accept=".json,application/json" hidden>
+          </label>
+          <button id="btn-reset-base" class="btn-sec">Restaurar JSONs do repo</button>
+        </div>
+
+        <textarea id="imp-texto" rows="12" placeholder="Cole aqui dados de planilha/console ou o JSON do coletor..."></textarea>
+
+        <div class="filters">
+          <button id="btn-preview" class="btn-sec">Pré-visualizar</button>
+          <button id="btn-importar">Importar e registrar no histórico</button>
+        </div>
+        <div id="imp-preview"></div>
+      </div>
+    </div>
+
+    <!-- HISTÓRICO -->
+    <div id="tab-historico" class="tab hidden">
+      <div class="card">
+        <h2>Histórico de alterações e comentários <small id="hist-contador"></small></h2>
+        <div class="filters">
+          <input type="date" id="h-data">
+          <input type="search" id="h-busca" placeholder="Filtrar por rota, tipo ou detalhe...">
+          <button id="btn-limpar-filtro-hist" class="btn-sec">Ver todas as datas</button>
+        </div>
+        <div class="table-wrap"><table id="tbl-historico"></table></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL DE COMENTÁRIOS -->
+  <div id="modal-cmt" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="card modal-box">
+      <div class="modal-topo">
+        <h2 id="cmt-titulo">Comentários</h2>
+        <button type="button" id="cmt-fechar" class="btn-sec btn-mini">✕</button>
+      </div>
+      <div id="cmt-lista" class="cmt-lista"></div>
+      <form id="form-cmt" class="cmt-form">
+        <input type="text" id="cmt-texto" placeholder="Escreva um comentário ou observação..." required>
+        <button type="submit">Adicionar</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
