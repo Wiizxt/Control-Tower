@@ -1,0 +1,15 @@
+{
+  "atualizadoEm": "2026-12-18T14:31:00-03:00",
+  "sc": "SSP34",
+  "eventos": [
+    {
+      "id": "evt-1",
+      "criadoEm": "2026-12-18T13:10:00-03:00",
+      "tipo": "COMENTARIO",
+      "data_rota": "2026-12-18",
+      "rota_original": "R-001",
+      "status": "Em rota",
+      "detalhe": "Rota iniciada sem ocorrências."
+    }
+  ]
+}
