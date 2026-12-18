@@ -1,0 +1,29 @@
+{
+  "atualizadoEm": "2026-12-18T14:31:00-03:00",
+  "sc": "SSP34",
+  "rotas": [
+    {
+      "id": "2026-12-18__R-001",
+      "data": "2026-12-18",
+      "rota_original": "R-001",
+      "rota_otimizada": "R-001-OPT",
+      "cluster": "CL-NORTE",
+      "transportadora": "Transp Exemplo",
+      "motorista": "Carlos Silva",
+      "placa": "ABC1D23",
+      "veiculo": "Fiorino",
+      "orh_planejado": 4.5,
+      "orh_real": 5.0,
+      "eta": "16:30",
+      "status": "Em rota",
+      "observacao": "Rota iniciada sem ocorrências.",
+      "comentarios": [
+        {
+          "id": "cmt-1",
+          "criadoEm": "2026-12-18T13:10:00-03:00",
+          "texto": "Rota iniciada sem ocorrências."
+        }
+      ]
+    }
+  ]
+}
